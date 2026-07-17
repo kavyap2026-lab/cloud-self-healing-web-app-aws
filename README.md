@@ -12,42 +12,42 @@ recovers from instance failures with zero manual intervention.
     │   Application Load Balancer  │
     │   (Health Check: every 30s)  │
     └───────────┬──────────────────┘
-                │
-       ┌────────┴────────┐
-       ▼                 ▼
-┌─────────────┐   ┌─────────────┐
-│  EC2 (AZ-1) │   │  EC2 (AZ-2) │
-└─────────────┘   └─────────────┘
-       │                 │
-       └────────┬────────┘
-                │
-                ▼
-┌──────────────────────────────┐
-│   Auto Scaling Group         │
-│   Min: 2  │  Max: 4          │
-│   Scale-out: CPU > 70%       │
-│   Scale-in:  CPU < 30%       │
-└──────────────┬───────────────┘
-               │
-               ▼
-┌──────────────────────────────┐
-│   CloudWatch (5 Alarms)      │
-│   • CPU Utilisation          │
-│   • Network In / Out         │
-│   • EC2 Status Check         │
-│   • Disk Usage               │
-└──────────────┬───────────────┘
-               │
-               ▼
-┌──────────────────────────────┐
-│   SNS Alert                  │
-│   → Auto-replace failed      │
-│     instance                 │
-└──────────────────────────────┘
-               ▲
-┌──────────────┴───────────────┐
-│   Jenkins CI/CD              │◄── GitHub Webhook
-└──────────────────────────────┘
+                   │
+          ┌────────┴────────┐
+          ▼                 ▼
+    ┌─────────────┐   ┌─────────────┐
+    │  EC2 (AZ-1) │   │  EC2 (AZ-2) │
+    └─────────────┘   └─────────────┘
+           │                 │
+           └────────┬────────┘
+                    │
+                    ▼
+    ┌──────────────────────────────┐
+    │   Auto Scaling Group         │
+    │   Min: 2  │  Max: 4          │
+    │   Scale-out: CPU > 70%       │
+    │   Scale-in:  CPU < 30%       │
+    └──────────────┬───────────────┘
+                   │
+                   ▼
+    ┌──────────────────────────────┐
+    │   CloudWatch (5 Alarms)      │
+    │   • CPU Utilisation          │
+    │   • Network In / Out         │
+    │   • EC2 Status Check         │
+    │   • Disk Usage               │
+    └──────────────┬───────────────┘
+                   │
+                   ▼
+    ┌──────────────────────────────┐
+    │   SNS Alert                  │
+    │   → Auto-replace failed      │
+    │     instance                 │
+    └──────────────────────────────┘
+                  ▲
+    ┌──────────────┴───────────────┐
+    │   Jenkins CI/CD              │◄── GitHub Webhook
+    └──────────────────────────────┘
 
 ## Tech Stack
 - **Cloud:** AWS EC2, ALB, Auto Scaling, CloudWatch, SNS
